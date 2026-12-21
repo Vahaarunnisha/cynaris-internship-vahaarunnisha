@@ -74,7 +74,46 @@ To build a reliable lead scoring model, the following information is required:
 6. Lead conversion status (converted or not converted).
 7. Customer ID mapping and product category mapping.
 
-## 7. Recommendation
+## 7. Detailed Data Inventory Assessment
+
+### 7.1 Orders Dataset
+- **Completeness:** 600 records and 13 columns. No missing values or duplicate rows were identified.
+- **Reliability:** Contains order dates, quantities, order values, delivery performance, and repeat buyer information.
+- **Integration:** Buyer IDs need to be mapped to Customer IDs. Product categories also require standardisation before integration.
+
+### 7.2 Product Catalogue Dataset
+- **Completeness:** 50 records and 7 columns. No missing values or duplicate rows were identified.
+- **Reliability:** Contains product names, categories, MRP, cost of goods sold, stock units, and average monthly sales.
+- **Integration:** Product categories do not directly match the Orders dataset. A verified category mapping table is required.
+
+### 7.3 Customer Profiles Dataset
+- **Completeness:** 200 records and 10 columns. No missing values or duplicate rows were identified.
+- **Reliability:** Contains customer location, age band, gender, acquisition channel, total orders, revenue, purchase dates, and churn status.
+- **Integration:** Customer IDs do not match Buyer IDs in the Orders dataset. A verified customer ID mapping is required.
+
+### 7.4 Overall Assessment
+
+All three datasets passed the initial missing-value and duplicate-record checks. However, data completeness does not automatically guarantee accuracy or reliability.
+
+The datasets can currently support separate business analyses. They should only be integrated after verifying the customer ID mapping, product category mapping, and date relationships.
+
+## 8. Five Key Analytical Questions
+
+The following five questions will guide the business analysis:
+
+1. **Order Performance:** Which product categories generate the highest order value and sales volume?
+
+2. **Customer Behaviour:** Which customers place repeat orders, and what purchasing patterns can be identified?
+
+3. **Delivery Performance:** Which orders or product categories experience the highest delivery delays?
+
+4. **Product Performance:** Which products have higher monthly sales, and how does their stock availability compare with demand?
+
+5. **Customer Retention:** What relationship exists between customer purchasing activity, total revenue, and churn status?
+
+These questions will help identify business opportunities, understand customer behaviour, and support sales decision-making.
+
+## 9. Recommendation
 
 Before developing the Lead Scoring Model, the following actions are recommended:
 
