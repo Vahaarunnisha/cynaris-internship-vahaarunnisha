@@ -126,3 +126,145 @@ Before developing the Lead Scoring Model, the following actions are recommended:
 The current datasets support preliminary order, product, and customer analysis. However, they are insufficient to train and validate a reliable lead conversion model without additional lead-level information.
 
 Once the required information is available, further data integration, exploratory analysis, feature engineering, and predictive model development can be performed.
+
+## 10. Buyer ID and Customer ID Discrepancy Resolution
+
+Problem Identified
+
+During data inventory, I identified that the B2B Orders dataset contains 187 unique Buyer IDs, while the Customer Profiles dataset contains 200 unique Customer IDs. There are zero matching IDs between these datasets.
+
+This prevents direct integration of order transaction information with individual customer profiles.
+
+Proposed Resolution Steps
+
+Verify ID definitions: Review the data dictionary and consult the project stakeholder to understand how Buyer IDs and Customer IDs are generated.
+
+Check alternative identifiers: Investigate whether email addresses, phone numbers, business names or other common identifiers are available in both datasets.
+
+Request a mapping file: If the identifiers belong to the same customers but use different formats, request an official Buyer ID-to-Customer ID mapping file from the data owner.
+
+Create a mapping table: Once the relationship is verified, create a separate mapping table containing Buyer ID and Customer ID.
+
+Validate the mapping: Check for unmatched IDs, duplicate mappings and incorrect customer relationships before joining the datasets.
+
+Document unmatched records: Keep unmatched records separate rather than creating incorrect customer relationships.
+
+Expected Outcome
+
+A validated customer mapping table will allow reliable integration of order transactions and customer profiles. If no common identifiers or mapping information are available, the datasets will be analysed separately until the required information is obtained.
+
+## 11. Lead Conversion Label Acquisition and Engineering Plan
+
+Problem Identified
+
+The currently available datasets contain order transactions, product information and customer profiles. However, they do not contain an explicit lead conversion label indicating whether a potential lead became a customer.
+
+A supervised machine learning model requires a clearly defined target variable to learn and predict lead conversion.
+
+Proposed Resolution Steps
+
+Step 1: Request Historical CRM Data
+
+Request historical lead records from the project stakeholder or CRM system.
+
+The required information should include:
+
+Lead ID
+
+Lead creation date
+
+Acquisition channel
+
+Customer or business information
+
+Lead status
+
+Conversion date
+
+Final conversion outcome
+
+Step 2: Define the Conversion Label
+
+Create a binary target variable:
+
+1 – Lead successfully converted into a customer.
+
+0 – Lead did not convert within the agreed observation period.
+
+The stakeholder must approve the conversion definition and observation period before label creation.
+
+Step 3: Clean and Validate Labels
+
+Remove duplicate lead records.
+
+Check missing lead statuses.
+
+Verify conversion dates.
+
+Identify inconsistent lead statuses.
+
+Ensure that converted and non-converted leads are correctly classified.
+
+Step 4: Engineer Lead Conversion Labels
+
+If historical CRM conversion data is available, derive the binary conversion label using the approved business definition.
+
+If CRM data is unavailable, request stakeholder approval for an alternative labelled dataset or a clearly documented proxy target. Existing customer and order information must not automatically be treated as proof of lead conversion.
+
+Step 5: Prepare Data for Modelling
+
+Separate input features and target labels.
+
+Exclude post-conversion information from predictive features to prevent data leakage.
+
+Split the labelled dataset into training and testing sets.
+
+Check class distribution before model training.
+
+Expected Outcome
+
+A validated lead-level dataset containing historical lead information and binary conversion labels will be prepared for supervised machine learning.
+
+This will support model training, AUC evaluation, feature importance analysis and false-positive rate calculation.
+
+## 12. Current Project Dependencies
+
+Dependency
+
+Proposed Action
+
+Status
+
+Buyer ID and Customer ID mismatch
+
+Request official ID mapping or common identifiers
+
+Pending
+
+Missing lead conversion labels
+
+Request historical CRM lead data
+
+Pending
+
+Missing 5,000 new leads
+
+Request new lead records for scoring
+
+Pending
+
+Conversion definition
+
+Obtain stakeholder approval
+
+Pending
+
+Data integration
+
+Perform validated mapping and joining
+
+Pending
+
+Conclusion
+
+The identified data limitations have been converted into actionable resolution steps. Customer ID mapping and historical lead conversion information are essential dependencies before reliable predictive modelling can begin. These steps will help ensure that the final lead scoring model is based on valid customer relationships and trustworthy conversion labels.
