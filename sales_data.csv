@@ -1,0 +1,13 @@
+order_id,customer,region,category,sales_amount,month
+1,Arun,North,Electronics,10000,January
+2,Priya,South,Clothing,5000,January
+3,Ravi,East,Books,3000,February
+4,Divya,West,Furniture,8000,February
+5,Kumar,North,Clothing,7000,March
+6,Anu,South,Electronics,12000,March
+7,Ram,East,Furniture,6000,April
+8,Meena,West,Books,2000,April
+9,John,North,Electronics,15000,May
+10,Sara,South,Books,4000,May
+11,Manoj,East,Clothing,,June
+12,Kavya,West,Electronics,9000,June

@@ -1,20 +1,20 @@
-Query 1:Display all records
-SELECT * FROM demo;
-Query 2:Display specific columns
-SELECT ID,name FROM demo;
-Query 3:Filter records using WHERE
-SELECT * FROM demo WHERE ID = 1;
-Query 4:Use AND operator
-select * FROM demo WHERE ID = 1 AND name = 'https://sql-page.com/';
-Query 5:Use OR operator
-SELECT * FROM demo WHERE ID = 1 OR ID = 2;
-Query 6:Use NOT operator
-SELECT * FROM demo WHERE NOT ID = 1;
-Query 7:Use LIKE operator
-SELECT * FROM demo WHERE name LIKE 'A%';
-Query 8:Use IN operator
-SELECT * FROM demo WHERE ID IN (1,2,3);
-Query 9:Use BETWEEN operator
-SELECT * FROM demo WHERE ID BETWEEN 1 AND 5;
-Query 10:Use is NULL
-SELECT * FROM demo WHERE hint IS NULL;
+Query 1:Display all sales records
+SELECT * FROM sales;
+Query 2:select specific columns
+SELECT Customer_Name,product,Amount FROM sales;
+Query 3:WHERE condition
+SELECT * FROM sales WHERE Amount > 1000;
+Query 4:AND operator
+select * FROM sales WHERE city = 'Banglore' AND Amount > 1000;
+Query 5:OR operator
+SELECT * FROM sales WHERE city = 'chennai' OR city = 'salem';
+Query 6:NOT operator
+SELECT * FROM sales WHERE NOT product = 'Laptop';
+Query 7:LIKE operator
+SELECT * FROM sales WHERE Customer_Name LIKE 'A%';
+Query 8:IN operator
+SELECT * FROM sales WHERE city IN ('chennai','Banglore');
+Query 9:BETWEEN operator
+SELECT * FROM sales WHERE Amount BETWEEN 1000 AND 30000;
+Query 10:is NULL operatror
+SELECT * FROM sales WHERE city IS NULL;
