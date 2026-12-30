@@ -1,0 +1,78 @@
+dataContractSpecification: 0.9.3
+
+id: indiamart-leads-v1
+
+info:
+  title: IndiaMART Leads Data Contract
+  owner: data-engineering
+  producer: Vahaarunnisha
+  consumer: BI-dashboard-team
+  description: Data contract for IndiaMART lead scoring dataset
+
+models:
+  leads:
+    type: table
+    fields:
+      lead_id:
+        type: string
+        required: true
+        unique: true
+        classification: internal
+
+      created_date:
+        type: date
+        required: true
+        classification: internal
+
+      industry:
+        type: string
+        required: true
+        classification: internal
+
+      company_size:
+        type: string
+        required: true
+        classification: internal
+
+      enquiry_type:
+        type: string
+        required: true
+        classification: internal
+
+      response_time_hours:
+        type: number
+        required: true
+        minimum: 0
+        classification: internal
+
+      rfq_count:
+        type: integer
+        required: true
+        minimum: 0
+        classification: internal
+
+      website_visits:
+        type: integer
+        required: true
+        minimum: 0
+        classification: internal
+
+      converted:
+        type: integer
+        required: true
+        allowed_values: [0, 1]
+        classification: internal
+
+quality:
+  completeness: 99%
+  uniqueness: lead_id must be unique
+  validity: converted must contain only 0 or 1
+
+sla:
+  freshness: "Data updated daily"
+  failure_action: "Notify data engineering team"
+
+security:
+  pii_columns: []
+  access_control: "Role-based access"
+  masking: "Not required for current identified columns"

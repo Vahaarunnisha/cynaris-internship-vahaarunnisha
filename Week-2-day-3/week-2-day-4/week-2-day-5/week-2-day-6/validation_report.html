@@ -1,0 +1,82 @@
+
+<html>
+<head>
+<title>IndiaMART Data Quality Report</title>
+<style>
+body { font-family: Arial; margin: 40px; }
+table { border-collapse: collapse; width: 100%; }
+th, td { border: 1px solid #ddd; padding: 12px; }
+th { background: #eeeeee; }
+</style>
+</head>
+<body>
+
+<h1>IndiaMART Data Quality Validation Report</h1>
+
+<h2>Dataset: Historical Leads</h2>
+
+<p>Total Tests: 8</p>
+<p>Passed: 5</p>
+<p>Failed: 3</p>
+<p>Overall Success: False</p>
+
+<h2>Individual Test Results</h2>
+
+<table>
+<tr><th>Expectation</th><th>Status</th></tr>
+
+    <tr>
+        <td>expect_column_values_to_not_be_null</td>
+        <td>FAIL</td>
+    </tr>
+    
+    <tr>
+        <td>expect_column_values_to_be_unique</td>
+        <td>FAIL</td>
+    </tr>
+    
+    <tr>
+        <td>expect_column_values_to_match_regex</td>
+        <td>PASS</td>
+    </tr>
+    
+    <tr>
+        <td>expect_column_values_to_not_be_null</td>
+        <td>PASS</td>
+    </tr>
+    
+    <tr>
+        <td>expect_column_values_to_be_in_set</td>
+        <td>FAIL</td>
+    </tr>
+    
+    <tr>
+        <td>expect_column_values_to_be_between</td>
+        <td>PASS</td>
+    </tr>
+    
+    <tr>
+        <td>expect_column_values_to_not_be_null</td>
+        <td>PASS</td>
+    </tr>
+    
+    <tr>
+        <td>expect_column_values_to_not_be_null</td>
+        <td>PASS</td>
+    </tr>
+    
+</table>
+
+<h2>Injected Errors</h2>
+<ul>
+<li>Missing lead ID</li>
+<li>Duplicate lead ID</li>
+<li>Invalid conversion value</li>
+</ul>
+
+<h2>Conclusion</h2>
+<p>Great Expectations detected all three intentionally
+injected data quality errors.</p>
+
+</body>
+</html>
